@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/buro",
+      "destination": "/#yaklasim",
+      "permanent": true
+    },
+    {
+      "source": "/gizlilik-politikasi",
+      "destination": "/kvkk",
+      "permanent": true
+    }
+  ]
+}
