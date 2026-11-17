@@ -3,13 +3,31 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { mainNav, site } from "@/lib/content";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { getChrome } from "@/i18n/chrome";
+import { localeInfo, pathFor } from "@/i18n/config";
+import { useLocale } from "@/i18n/use-locale";
+import { site } from "@/lib/content";
 
 export function Header() {
   const pathname = usePathname();
+  const locale = useLocale();
+  const chrome = getChrome(locale);
+  const navItems = [
+    { href: pathFor(locale, "founder"), label: chrome.nav.founder },
+    { href: pathFor(locale, "practice"), label: chrome.nav.practice },
+    { href: pathFor(locale, "publication"), label: chrome.nav.publication },
+    { href: pathFor(locale, "contact"), label: chrome.nav.contact },
+  ];
+  const homeHref = pathFor(locale, "home");
+  const contactHref = pathFor(locale, "contact");
   const [compact, setCompact] = useState(false);
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
+
+  useEffect(() => {
+    document.documentElement.lang = localeInfo[locale].htmlLang;
+  }, [locale]);
 
   useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 8);
@@ -46,16 +64,16 @@ export function Header() {
       }`}
     >
       <div className="shell flex items-center justify-between gap-6">
-        <Link href="/" className="shrink-0 leading-none">
+        <Link href={homeHref} className="shrink-0 leading-none">
           <span className="block font-serif text-[0.95rem] font-medium tracking-[0.16em]">
             BALKAN
           </span>
-          <span className="kicker mt-1.5 block text-muted">Hukuk Bürosu</span>
+          <span className="kicker mt-1.5 block text-muted">{chrome.brandSub}</span>
           <span className="sr-only">{site.name}</span>
         </Link>
 
-        <nav className="hidden items-center gap-6 xl:flex" aria-label="Ana menü">
-          {mainNav.map((item) => (
+        <nav className="hidden items-center gap-6 xl:flex" aria-label={chrome.mainNavLabel}>
+          {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -69,12 +87,13 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 xl:gap-5">
+          <LanguageSwitcher />
           <Link
-            href="/iletisim"
+            href={contactHref}
             className="hidden items-center gap-2 bg-ink px-4 py-2.5 text-[0.9375rem] font-medium text-cream transition-colors hover:bg-ink-soft xl:inline-flex"
           >
-            İLETİŞİME GEÇ
+            {chrome.cta}
             <span aria-hidden="true">→</span>
           </Link>
           <button
@@ -84,7 +103,7 @@ export function Header() {
             aria-controls="site-menu"
             onClick={() => setOpenPath(open ? null : pathname)}
           >
-            <span className="sr-only">{open ? "Menüyü kapat" : "Menüyü aç"}</span>
+            <span className="sr-only">{open ? chrome.closeMenu : chrome.openMenu}</span>
             <span className="relative block h-3.5 w-6" aria-hidden="true">
               <span
                 className={`absolute left-0 h-px w-6 bg-ink transition duration-200 motion-safe ${
@@ -110,9 +129,9 @@ export function Header() {
         <nav
           id="site-menu"
           className="shell flex max-h-[calc(100dvh-4.5rem)] flex-col gap-1 overflow-auto pb-8 pt-6 xl:hidden"
-          aria-label="Mobil menü"
+          aria-label={chrome.mobileNavLabel}
         >
-          {mainNav.map((item) => (
+          {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -123,10 +142,10 @@ export function Header() {
             </Link>
           ))}
           <Link
-            href="/iletisim"
+            href={contactHref}
             className="mt-6 inline-flex w-fit items-center gap-2 bg-ink px-5 py-3 text-[0.9375rem] font-medium text-cream"
           >
-            İLETİŞİME GEÇ
+            {chrome.cta}
             <span aria-hidden="true">→</span>
           </Link>
         </nav>

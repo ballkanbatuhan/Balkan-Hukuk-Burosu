@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowLink } from "@/components/arrow-link";
+import { defaultLocale, pathFor, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { pageHeadingClass, sectionLedeClass } from "@/components/section-header";
 
 type SitePageProps = {
@@ -8,9 +10,17 @@ type SitePageProps = {
   description: string;
   children?: ReactNode;
   aside?: ReactNode;
+  locale?: Locale;
 };
 
-export function SitePage({ eyebrow, title, description, children, aside }: SitePageProps) {
+export function SitePage({
+  eyebrow,
+  title,
+  description,
+  children,
+  aside,
+  locale = defaultLocale,
+}: SitePageProps) {
   const intro = (
     <>
       <p className="kicker">{eyebrow}</p>
@@ -21,7 +31,7 @@ export function SitePage({ eyebrow, title, description, children, aside }: SiteP
 
   const backLink = (
     <div className="mt-12">
-      <ArrowLink href="/">Ana sayfaya dön</ArrowLink>
+      <ArrowLink href={pathFor(locale, "home")}>{getDictionary(locale).back}</ArrowLink>
     </div>
   );
 

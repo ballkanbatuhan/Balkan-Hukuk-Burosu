@@ -1,6 +1,4 @@
-import { articles } from "@/content/articles";
 import { practiceAreas } from "@/content/practice-areas";
-import { siteFeatures } from "@/content/site";
 
 export type ChangeFrequency = "weekly" | "monthly" | "yearly";
 
@@ -32,16 +30,6 @@ export function getSiteRoutes(): SiteRoute[] {
       indexable: true,
     },
     { path: "/yayin", changeFrequency: "monthly", priority: 0.7, indexable: true },
-    ...(siteFeatures.hukukiBilgi
-      ? [
-          {
-            path: "/hukuki-bilgi",
-            changeFrequency: "weekly" as const,
-            priority: 0.6,
-            indexable: false,
-          },
-        ]
-      : []),
     { path: "/iletisim", changeFrequency: "yearly", priority: 0.7, indexable: true },
     { path: "/kvkk", changeFrequency: "yearly", priority: 0.3, indexable: true },
   ];
@@ -53,16 +41,7 @@ export function getSiteRoutes(): SiteRoute[] {
     indexable: true,
   }));
 
-  const posts = siteFeatures.hukukiBilgi
-    ? articles.map<SiteRoute>((article) => ({
-        path: `/hukuki-bilgi/${article.slug}`,
-        changeFrequency: "monthly",
-        priority: 0.5,
-        indexable: false,
-      }))
-    : [];
-
-  return [...pages, ...areas, ...posts];
+  return [...pages, ...areas];
 }
 
 export function getIndexableRoutes() {

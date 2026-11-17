@@ -28,21 +28,11 @@ export const site = {
   },
 } as const;
 
-/** İçerik hazır olduğunda true yapın; nav, anasayfa ve /hukuki-bilgi sayfaları açılır. */
-export const siteFeatures = {
-  hukukiBilgi: false,
-} as const;
-
-const mainNavItems = [
+export const mainNav = [
   { href: "/av-zeynep-balkan", label: "AV. ZEYNEP BALKAN" },
   { href: "/faaliyet-alanlari", label: "FAALİYET ALANLARIMIZ" },
   { href: "/yayin", label: "YAYIN" },
-  { href: "/hukuki-bilgi", label: "Hukuki Bilgi" },
   { href: "/iletisim", label: "İLETİŞİM" },
 ] as const;
-
-export const mainNav = mainNavItems.filter(
-  (item) => siteFeatures.hukukiBilgi || item.href !== "/hukuki-bilgi",
-);
 
 export const legalNav = [{ href: "/kvkk", label: "Aydınlatma Metni" }] as const;

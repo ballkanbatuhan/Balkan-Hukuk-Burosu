@@ -1,9 +1,14 @@
 import { ArrowLink } from "@/components/arrow-link";
 import { EditorialImage } from "@/components/editorial-image";
 import { SectionHeader, sectionBodyClass } from "@/components/section-header";
-import { founder, media } from "@/lib/content";
+import { defaultLocale, pathFor, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { media } from "@/lib/content";
 
-export function FounderSection() {
+export function FounderSection({ locale = defaultLocale }: { locale?: Locale }) {
+  const dict = getDictionary(locale);
+  const founder = dict.founder;
+
   return (
     <section id="kurucu" aria-labelledby="kurucu-baslik">
       <div className="section shell">
@@ -11,7 +16,7 @@ export function FounderSection() {
           <div className="order-1 lg:col-span-7 lg:row-start-1">
             <SectionHeader
               id="kurucu-baslik"
-              kicker="Kurucu"
+              kicker={founder.kicker}
               title={founder.name}
             />
           </div>
@@ -21,7 +26,7 @@ export function FounderSection() {
           >
             <EditorialImage
               src={media.portrait.src}
-              alt={media.portrait.alt}
+              alt={dict.media.portraitAlt}
               width={media.portrait.width}
               height={media.portrait.height}
               objectFit="contain"
@@ -38,7 +43,7 @@ export function FounderSection() {
           <div className="order-3 lg:col-span-7 lg:row-start-2">
             <p className="lede max-w-2xl text-pretty">{founder.summary}</p>
             <div className="mt-8">
-              <ArrowLink href="/av-zeynep-balkan">Profili İncele</ArrowLink>
+              <ArrowLink href={pathFor(locale, "founder")}>{founder.viewProfile}</ArrowLink>
             </div>
             <dl className="mt-12 border-t border-line md:mt-16">
               {founder.facts.map((fact) => (

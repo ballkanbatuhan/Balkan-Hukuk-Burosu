@@ -6,6 +6,11 @@
       "permanent": true
     },
     {
+      "source": "/about",
+      "destination": "/av-zeynep-balkan",
+      "permanent": true
+    },
+    {
       "source": "/gizlilik-politikasi",
       "destination": "/kvkk",
       "permanent": true

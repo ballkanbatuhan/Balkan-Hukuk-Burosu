@@ -1,9 +1,14 @@
 import Image from "next/image";
 import { ArrowLink } from "@/components/arrow-link";
 import { SectionHeader } from "@/components/section-header";
-import { media, publication } from "@/lib/content";
+import { defaultLocale, pathFor, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { media } from "@/lib/content";
 
-export function Publication() {
+export function Publication({ locale = defaultLocale }: { locale?: Locale }) {
+  const dict = getDictionary(locale);
+  const publication = dict.publication;
+
   return (
     <section id="yayin" aria-labelledby="yayin-baslik">
       <div className="section shell">
@@ -18,7 +23,7 @@ export function Publication() {
             <div className="order-3 lg:order-none">
               <p className="lede max-w-2xl text-pretty">{publication.description}</p>
               <div className="mt-8">
-                <ArrowLink href="/yayin">Yayını İncele</ArrowLink>
+                <ArrowLink href={pathFor(locale, "publication")}>{publication.view}</ArrowLink>
               </div>
             </div>
           </div>
@@ -26,7 +31,7 @@ export function Publication() {
           <figure className="order-2 mx-auto w-full max-w-[16.5rem] sm:max-w-[18.5rem] lg:col-span-5 lg:col-start-8 lg:mx-0 lg:max-w-[22.5rem] lg:justify-self-end lg:order-none">
             <Image
               src={media.bookCover.src}
-              alt={media.bookCover.alt}
+              alt={dict.media.bookCoverAlt}
               width={media.bookCover.width}
               height={media.bookCover.height}
               sizes="(min-width: 1024px) 360px, 70vw"

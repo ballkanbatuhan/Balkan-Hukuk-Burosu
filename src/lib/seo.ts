@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import { seoCopy } from "@/content/seo";
 import { site } from "@/content/site";
+import {
+  alternatePaths,
+  defaultLocale,
+  localeInfo,
+  locales,
+  parsePath,
+  pathFor,
+  type Locale,
+} from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 
 type PageMetadataInput = {
   title: string;
@@ -23,12 +33,25 @@ export function createMetadata({
   absoluteTitle = false,
 }: PageMetadataInput): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`;
+  const parsed = parsePath(path);
+  const locale: Locale = parsed?.locale ?? defaultLocale;
+  const languages = parsed ? alternatePaths(parsed.key, parsed.practiceTr) : null;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
       canonical: path,
+      ...(languages
+        ? {
+            languages: {
+              tr: languages.tr,
+              en: languages.en,
+              bs: languages.bs,
+              "x-default": languages.tr,
+            },
+          }
+        : {}),
     },
     robots: {
       index,
@@ -36,7 +59,8 @@ export function createMetadata({
     },
     openGraph: {
       type: "website",
-      locale: site.locale,
+      locale: localeInfo[locale].ogLocale,
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => localeInfo[l].ogLocale),
       url: path,
       siteName: site.name,
       title: fullTitle,
@@ -54,14 +78,14 @@ export function officeJsonLdId() {
   return `${site.url}/#hukuk-burosu`;
 }
 
-export function getLegalServiceJsonLd() {
+export function getLegalServiceJsonLd(locale: Locale = defaultLocale) {
   return {
     "@context": "https://schema.org",
     "@type": "LegalService",
     "@id": officeJsonLdId(),
     name: site.name,
     url: site.url,
-    description: seoCopy.home,
+    description: locale === defaultLocale ? seoCopy.home : getDictionary(locale).seo.home,
     telephone: "+905396041131",
     email: site.email,
     image: absoluteUrl("/opengraph-image"),
@@ -92,13 +116,17 @@ export function getLegalServiceJsonLd() {
   };
 }
 
-export function getPracticeServiceJsonLd(area: { title: string; slug: string; description: string }) {
+/** `area.slug` her zaman Türkçe adres kimliğidir; yerel adres `pathFor` ile üretilir. */
+export function getPracticeServiceJsonLd(
+  area: { title: string; slug: string; description: string },
+  locale: Locale = defaultLocale,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: area.title,
     description: area.description,
-    url: absoluteUrl(`/faaliyet-alanlari/${area.slug}`),
+    url: absoluteUrl(pathFor(locale, "practice", area.slug)),
     serviceType: area.title,
     areaServed: {
       "@type": "City",
@@ -110,15 +138,16 @@ export function getPracticeServiceJsonLd(area: { title: string; slug: string; de
   };
 }
 
-export function getFounderJsonLd() {
+export function getFounderJsonLd(locale: Locale = defaultLocale) {
+  const dict = getDictionary(locale);
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Zeynep Balkan",
     honorificPrefix: "Av.",
-    jobTitle: "Avukat",
-    description: seoCopy.founder,
-    url: absoluteUrl("/av-zeynep-balkan"),
+    jobTitle: dict.structured.founderJobTitle,
+    description: dict.seo.founder,
+    url: absoluteUrl(pathFor(locale, "founder")),
     image: absoluteUrl("/images/zeynep-balkan-portre.png"),
     worksFor: {
       "@type": "LegalService",
@@ -127,12 +156,19 @@ export function getFounderJsonLd() {
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
-      name: "Yeditepe Üniversitesi Hukuk Fakültesi",
+      name: dict.structured.alumniOf,
     },
   };
 }
 
 export const breadcrumbHome = { name: "Ana sayfa", path: "/" } as const;
+
+export function getBreadcrumbHome(locale: Locale = defaultLocale) {
+  return {
+    name: getDictionary(locale).structured.homeBreadcrumb,
+    path: pathFor(locale, "home"),
+  };
+}
 
 export function getBreadcrumbJsonLd(items: readonly { name: string; path: string }[]) {
   return {

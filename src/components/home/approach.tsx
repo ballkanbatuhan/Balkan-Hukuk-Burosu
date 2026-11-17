@@ -1,8 +1,12 @@
 import Image from "next/image";
 import { SectionHeader, sectionBlockSpacing } from "@/components/section-header";
-import { media, office } from "@/lib/content";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { media } from "@/lib/content";
 
-export function Approach() {
+export function Approach({ locale = defaultLocale }: { locale?: Locale }) {
+  const t = getDictionary(locale).approach;
+
   return (
     <section
       id="yaklasim"
@@ -24,13 +28,13 @@ export function Approach() {
       <div className="section shell relative [&_.kicker]:text-[#e4d3b4]">
         <SectionHeader
           id="yaklasim-baslik"
-          kicker="Büro"
-          title="Vizyonumuz, misyonumuz ve değerlerimiz."
+          kicker={t.kicker}
+          title={t.title}
         />
 
         <div className={sectionBlockSpacing}>
           <dl className="grid gap-10 md:gap-12 lg:grid-cols-3">
-            {office.principles.map((principle) => (
+            {t.principles.map((principle) => (
               <div key={principle.title}>
                 <dt className="kicker text-[#e4d3b4]">{principle.title}</dt>
                 <dd className="mt-3 text-pretty text-base leading-7 text-night-text/90">{principle.text}</dd>

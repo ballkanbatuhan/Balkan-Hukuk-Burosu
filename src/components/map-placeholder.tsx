@@ -1,17 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { getChrome } from "@/i18n/chrome";
+import { defaultLocale, type Locale } from "@/i18n/config";
 import { site } from "@/lib/content";
 
 type MapEmbedProps = {
   className?: string;
   layout?: "default" | "contact";
+  locale?: Locale;
 };
 
 export function MapPlaceholder({
   className = "",
   layout = "default",
+  locale = defaultLocale,
 }: MapEmbedProps) {
+  const labels = getChrome(locale).map;
   const [loaded, setLoaded] = useState(false);
   const mapsUrl = site.mapsEmbed;
   const mapsLink = site.mapsHref;
@@ -26,7 +31,7 @@ export function MapPlaceholder({
       <div className={frameClass}>
         {loaded ? (
           <iframe
-            title={`${site.name} konumu`}
+            title={`${site.name} ${labels.titleSuffix}`}
             src={mapsUrl}
             className="absolute inset-0 h-full w-full border-0"
             loading="lazy"
@@ -36,15 +41,14 @@ export function MapPlaceholder({
         ) : (
           <div className="absolute inset-0 flex flex-col items-start justify-end gap-4 p-5 sm:p-7">
             <p className="max-w-sm text-sm leading-6 text-ink-soft">
-              Harita, siz isteyince Google Haritalar’dan yüklenir. Yüklediğinizde IP
-              adresiniz Google’a iletilir.
+              {labels.consent}
             </p>
             <button
               type="button"
               onClick={() => setLoaded(true)}
               className="border border-ink/25 px-5 py-3 text-[0.9375rem] font-medium leading-none text-ink transition-colors hover:border-ink"
             >
-              Haritayı yükle
+              {labels.load}
             </button>
           </div>
         )}
@@ -56,7 +60,7 @@ export function MapPlaceholder({
           rel="noopener noreferrer"
           className="text-ink transition-colors hover:text-accent"
         >
-          Haritada aç
+          {labels.open}
         </a>
         <span className="text-muted"> · {site.address.district}</span>
       </figcaption>

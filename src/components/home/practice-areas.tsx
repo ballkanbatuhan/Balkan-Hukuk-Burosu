@@ -2,9 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLink } from "@/components/arrow-link";
 import { SectionHeader, sectionBlockSpacing } from "@/components/section-header";
-import { formatPracticeNumber, media, office, practiceAreas } from "@/lib/content";
+import { defaultLocale, pathFor, practiceSlugs, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { formatPracticeNumber, media } from "@/lib/content";
 
-export function PracticeAreas() {
+export function PracticeAreas({ locale = defaultLocale }: { locale?: Locale }) {
+  const t = getDictionary(locale).practice;
+
   return (
     <section
       id="faaliyet-alanlari"
@@ -26,18 +30,18 @@ export function PracticeAreas() {
       <div className="section shell relative [&_.kicker]:text-[#e4d3b4]">
         <SectionHeader
           id="faaliyet-baslik"
-          kicker="Balkan Hukuk Bürosu"
-          title={office.practiceTitle}
-          description={office.practiceIntro}
+          kicker={t.kicker}
+          title={t.title}
+          description={t.intro}
         />
 
         <ol
           className={`${sectionBlockSpacing} border-t border-white/20 lg:grid lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-6 lg:gap-x-16`}
         >
-          {practiceAreas.map((area, index) => (
+          {t.areas.map((area, index) => (
             <li key={area.slug} className="border-b border-white/20">
               <Link
-                href={`/faaliyet-alanlari/${area.slug}`}
+                href={pathFor(locale, "practice", practiceSlugs.tr[index])}
                 className="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-4 py-5 md:gap-5 md:py-6"
               >
                 <span className="kicker tabular-nums">{formatPracticeNumber(index)}</span>
@@ -56,7 +60,7 @@ export function PracticeAreas() {
         </ol>
 
         <div className="mt-10">
-          <ArrowLink href="/faaliyet-alanlari">Daha Fazlası</ArrowLink>
+          <ArrowLink href={pathFor(locale, "practice")}>{t.more}</ArrowLink>
         </div>
       </div>
     </section>
