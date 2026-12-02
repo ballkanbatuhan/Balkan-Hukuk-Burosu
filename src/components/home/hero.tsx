@@ -83,7 +83,7 @@ export function Hero({ locale = defaultLocale }: { locale?: Locale }) {
           <span className="block sm:inline">{t.slogan[0]},</span>{" "}
           <span className="block sm:inline">
             {secondPhraseLead}{" "}
-            <em className="italic">{secondPhraseEmphasis}</em>.
+            <em className="font-serif-italic italic">{secondPhraseEmphasis}</em>.
           </span>
         </h1>
 

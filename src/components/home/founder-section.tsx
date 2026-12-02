@@ -31,7 +31,7 @@ export function FounderSection({ locale = defaultLocale }: { locale?: Locale }) 
               height={media.portrait.height}
               objectFit="contain"
               objectPosition="top center"
-              sizes="(min-width: 1024px) 34vw, 24rem"
+              sizes="(min-width: 1024px) 26rem, (min-width: 768px) 24rem, (min-width: 640px) 20rem, 17.5rem"
               className="w-full bg-white"
             />
             <figcaption className="mt-3.5 flex items-baseline justify-between gap-4">

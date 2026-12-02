@@ -32,7 +32,8 @@ export default function FounderPage() {
             height={media.portrait.height}
             objectFit="contain"
             objectPosition="top center"
-            sizes="(min-width: 1024px) 18rem, 70vw"
+            eager
+            sizes="(min-width: 458px) 20rem, 70vw"
             className="w-full bg-white"
           />
           <figcaption className="mt-3.5 flex items-baseline justify-between gap-4">

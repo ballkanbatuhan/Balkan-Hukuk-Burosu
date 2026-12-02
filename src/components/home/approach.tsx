@@ -17,7 +17,10 @@ export function Approach({ locale = defaultLocale }: { locale?: Locale }) {
         src={media.workspace.src}
         alt=""
         fill
-        sizes="100vw"
+        loading="eager"
+        fetchPriority="high"
+        // Dar ekranda bölüm uzun olduğu için object-cover görseli ekrandan geniş çizer.
+        sizes="(max-width: 767px) 200vw, 100vw"
         className="object-cover object-[58%_42%]"
       />
       <div

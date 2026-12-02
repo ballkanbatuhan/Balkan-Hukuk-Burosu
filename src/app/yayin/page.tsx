@@ -25,7 +25,9 @@ export default function PublicationPage() {
             alt={media.bookCover.alt}
             width={media.bookCover.width}
             height={media.bookCover.height}
-            sizes="(min-width: 1024px) 18rem, 70vw"
+            loading="eager"
+            fetchPriority="high"
+            sizes="(min-width: 458px) 20rem, 70vw"
             className="h-auto w-full shadow-[0_28px_50px_-32px_rgba(23,26,31,0.55)]"
           />
           <figcaption className="mt-3.5 kicker text-ink">{publication.author}</figcaption>

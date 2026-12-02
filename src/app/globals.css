@@ -10,7 +10,7 @@
   --ink-soft: #3c362f;
   --muted: #6a6158;
   --line: rgba(27, 24, 20, 0.12);
-  --accent: #8a7049;
+  --accent: #735c3a;
   --night: #141210;
   --night-text: #f7f2eb;
   --background: var(--paper);
@@ -34,6 +34,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-source-sans), "Segoe UI", sans-serif;
   --font-serif: var(--font-source-serif), "Palatino Linotype", "Times New Roman", serif;
+  --font-serif-italic: var(--font-source-serif-italic), "Palatino Linotype", "Times New Roman", serif;
 }
 
 html {
@@ -138,7 +139,7 @@ body {
   }
 
   .quote {
-    font-family: var(--font-serif);
+    font-family: var(--font-serif-italic);
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.015em;

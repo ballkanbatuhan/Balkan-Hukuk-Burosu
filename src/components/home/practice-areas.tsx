@@ -19,7 +19,7 @@ export function PracticeAreas({ locale = defaultLocale }: { locale?: Locale }) {
         src={media.columns.src}
         alt=""
         fill
-        sizes="100vw"
+        sizes="(max-width: 767px) 200vw, 100vw"
         className="object-cover object-[center_40%]"
       />
       <div

@@ -7,7 +7,7 @@ type StarRatingProps = {
 export function StarRating({ rating, max = 5, className = "" }: StarRatingProps) {
   return (
     <div
-      className={`flex gap-0.5 text-accent ${className}`}
+      className={`flex gap-0.5 text-[#8a7049] ${className}`}
       role="img"
       aria-label={`${rating} üzerinden ${max} yıldız`}
     >

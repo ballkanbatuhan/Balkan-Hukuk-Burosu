@@ -6,7 +6,8 @@ type EditorialImageProps = {
   sizes: string;
   width?: number;
   height?: number;
-  priority?: boolean;
+  /** Sayfanın ilk ekranında görünen görseller için: hemen ve yüksek öncelikle yüklenir. */
+  eager?: boolean;
   className?: string;
   zoom?: boolean;
   objectFit?: "cover" | "contain";
@@ -19,7 +20,7 @@ export function EditorialImage({
   sizes,
   width,
   height,
-  priority = false,
+  eager = false,
   className = "",
   zoom = false,
   objectFit = "cover",
@@ -40,7 +41,8 @@ export function EditorialImage({
         src={src}
         alt={alt}
         fill
-        priority={priority}
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
         sizes={sizes}
         style={{ objectFit, objectPosition }}
         className={

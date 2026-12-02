@@ -17,8 +17,17 @@ const serif = Source_Serif_4({
   subsets: ["latin", "latin-ext"],
   display: "swap",
   variable: "--font-source-serif",
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
+});
+
+// İtalik yalnızca 400 ağırlıkta kullanılıyor; tek ağırlık, değişken dosyadan çok daha küçük.
+// `subsets` yalnızca ön yüklemeyi belirler: Türkçe/Boşnakça karakterler gerektiğinde yine iner.
+const serifItalic = Source_Serif_4({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-source-serif-italic",
+  style: "italic",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -54,7 +63,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" suppressHydrationWarning className={`${sans.variable} ${serif.variable} h-full antialiased`}>
+    <html lang="tr" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${serifItalic.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <a
           href="#icerik"

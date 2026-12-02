@@ -17,6 +17,10 @@ cd out && zip -r ../balkanhukukburosu-static.zip . -x "*.DS_Store"
 
 cPanel’de ZIP’i `public_html` içine yükleyip **Extract** edebilirsiniz.
 
+## Görseller
+
+`public/images` altında görsel ekler veya değiştirirseniz `npm run images` çalıştırıp `public/images/opt` içindeki AVIF dosyalarını ve `src/lib/image-manifest.json` dosyasını commit edin.
+
 ## GoDaddy adımları
 
 1. **Web Hosting** → **Yönet** → cPanel.
