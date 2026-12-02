@@ -27,6 +27,7 @@ import { formatPracticeNumber, media, site } from "@/lib/content";
 import { practiceDescription } from "@/content/practice-areas";
 import {
   createMetadata,
+  getBookJsonLd,
   getBreadcrumbHome,
   getBreadcrumbJsonLd,
   getFounderJsonLd,
@@ -66,7 +67,7 @@ export function pageMetadata(page: ParsedPath) {
   switch (key) {
     case "home":
       return createMetadata({
-        title: site.name,
+        title: t.seo.homeTitle,
         description: t.seo.home,
         path,
         absoluteTitle: true,
@@ -299,6 +300,7 @@ function PublicationView({ locale }: { locale: Locale }) {
         </figure>
       }
     >
+      <JsonLd data={getBookJsonLd(locale)} />
       <JsonLd
         data={getBreadcrumbJsonLd([
           getBreadcrumbHome(locale),

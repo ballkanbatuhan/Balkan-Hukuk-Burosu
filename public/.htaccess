@@ -37,6 +37,6 @@ DirectorySlash Off
   RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
-<Files "opengraph-image">
+<FilesMatch "^opengraph-image(-[a-z0-9]+)?$">
   ForceType image/png
-</Files>
+</FilesMatch>

@@ -4,7 +4,7 @@ import { SitePage } from "@/components/site-page";
 import { seoCopy } from "@/content/seo";
 import { media, publication } from "@/lib/content";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumbHome, createMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbHome, createMetadata, getBookJsonLd, getBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: publication.title,
@@ -34,6 +34,7 @@ export default function PublicationPage() {
         </figure>
       }
     >
+      <JsonLd data={getBookJsonLd()} />
       <JsonLd
         data={getBreadcrumbJsonLd([
           breadcrumbHome,

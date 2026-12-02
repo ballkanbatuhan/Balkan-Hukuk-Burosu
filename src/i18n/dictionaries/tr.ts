@@ -21,6 +21,7 @@ export const tr: Dictionary = {
     bookCoverAlt: media.bookCover.alt,
   },
   seo: {
+    homeTitle: seoCopy.homeTitle,
     home: seoCopy.home,
     founder: seoCopy.founder,
     practiceAreas: seoCopy.practiceAreas,

@@ -1,10 +1,8 @@
-import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import type { ReactNode } from "react";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { seoCopy } from "@/content/seo";
-import { site } from "@/lib/content";
-import "./globals.css";
+import "@/app/globals.css";
 
 const sans = Source_Sans_3({
   subsets: ["latin", "latin-ext"],
@@ -30,40 +28,17 @@ const serifItalic = Source_Serif_4({
   weight: "400",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: site.name,
-    template: `%s | ${site.name}`,
-  },
-  description: seoCopy.home,
-  applicationName: site.name,
-  authors: [{ name: "Av. Zeynep Balkan" }],
-  creator: site.name,
-  formatDetection: {
-    telephone: false,
-    email: false,
-    address: false,
-  },
-  openGraph: {
-    type: "website",
-    locale: site.locale,
-    siteName: site.name,
-    title: site.name,
-    description: seoCopy.home,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
-    : {}),
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/**
+ * Tüm sayfaların `<html>` iskeleti. Dil bilgisi sunucuda yazılsın diye Türkçe sayfalar
+ * (`app/(tr)`) ile `/en` ve `/bs` sayfaları (`app/[lang]`) ayrı kök düzen kullanır.
+ */
+export function RootDocument({ lang, children }: { lang: string; children: ReactNode }) {
   return (
-    <html lang="tr" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${serifItalic.variable} h-full antialiased`}>
+    <html
+      lang={lang}
+      suppressHydrationWarning
+      className={`${sans.variable} ${serif.variable} ${serifItalic.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col font-sans">
         <a
           href="#icerik"

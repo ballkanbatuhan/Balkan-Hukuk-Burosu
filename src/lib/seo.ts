@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { media } from "@/content/media";
+import { publication } from "@/content/publication";
 import { seoCopy } from "@/content/seo";
 import { site } from "@/content/site";
 import {
@@ -78,6 +80,22 @@ export function officeJsonLdId() {
   return `${site.url}/#hukuk-burosu`;
 }
 
+export function founderJsonLdId() {
+  return `${site.url}/#av-zeynep-balkan`;
+}
+
+/** Yazar ve kurucu her yerde aynı kimlikle anılır; arama motorları kayıtları tek kişide birleştirir. */
+function founderReference(locale: Locale) {
+  return {
+    "@type": "Person",
+    "@id": founderJsonLdId(),
+    name: "Zeynep Balkan",
+    honorificPrefix: "Av.",
+    jobTitle: getDictionary(locale).structured.founderJobTitle,
+    url: absoluteUrl(pathFor(locale, "founder")),
+  };
+}
+
 export function getLegalServiceJsonLd(locale: Locale = defaultLocale) {
   return {
     "@context": "https://schema.org",
@@ -103,11 +121,8 @@ export function getLegalServiceJsonLd(locale: Locale = defaultLocale) {
       longitude: site.geo.longitude,
     },
     hasMap: site.mapsHref,
-    founder: {
-      "@type": "Person",
-      name: "Zeynep Balkan",
-      jobTitle: "Avukat",
-    },
+    founder: founderReference(locale),
+    logo: absoluteUrl("/icon.svg"),
     areaServed: {
       "@type": "City",
       name: "İstanbul",
@@ -142,15 +157,12 @@ export function getFounderJsonLd(locale: Locale = defaultLocale) {
   const dict = getDictionary(locale);
   return {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Zeynep Balkan",
-    honorificPrefix: "Av.",
-    jobTitle: dict.structured.founderJobTitle,
+    ...founderReference(locale),
     description: dict.seo.founder,
-    url: absoluteUrl(pathFor(locale, "founder")),
     image: absoluteUrl("/images/zeynep-balkan-portre.png"),
     worksFor: {
       "@type": "LegalService",
+      "@id": officeJsonLdId(),
       name: site.name,
       url: site.url,
     },
@@ -158,6 +170,24 @@ export function getFounderJsonLd(locale: Locale = defaultLocale) {
       "@type": "CollegeOrUniversity",
       name: dict.structured.alumniOf,
     },
+  };
+}
+
+/** Sitedeki yayın sayfası; kitabın asıl adı Türkçedir, diğer dillerde çevirisi ayrıca belirtilir. */
+export function getBookJsonLd(locale: Locale = defaultLocale) {
+  const title = getDictionary(locale).publication.title;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "@id": `${site.url}/#kitap`,
+    name: publication.title,
+    ...(title === publication.title ? {} : { alternateName: title }),
+    inLanguage: "tr",
+    description: getDictionary(locale).publication.description,
+    url: absoluteUrl(pathFor(locale, "publication")),
+    image: absoluteUrl(media.bookCover.src),
+    author: founderReference(locale),
+    sameAs: [publication.storeUrl],
   };
 }
 

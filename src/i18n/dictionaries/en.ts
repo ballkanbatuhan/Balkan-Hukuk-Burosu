@@ -18,6 +18,7 @@ export const en: Dictionary = {
       "Cover of the book Sosyal Medya Haberciliğinde Kişilik Hakkı İhlali. Author: Av. Zeynep Balkan.",
   },
   seo: {
+    homeTitle: "Balkan Hukuk Bürosu | Av. Zeynep Balkan, Istanbul Türkiye",
     home: "Balkan Hukuk Bürosu provides legal consultancy to individual and corporate clients from its office in Beyoğlu, Istanbul.",
     founder:
       "Av. Zeynep Balkan graduated from Yeditepe University Faculty of Law and founded Balkan Hukuk Bürosu in Istanbul in 2022.",

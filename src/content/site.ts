@@ -7,7 +7,7 @@ export const site = {
   locale: "tr_TR",
   copyrightYear: 2026,
   /** Site haritasındaki son değişiklik. Her derlemede yenilenmez. */
-  contentUpdated: "2026-10-10",
+  contentUpdated: "2026-12-02",
   email: "avzeynepbalkan@gmail.com",
   phoneDisplay: "+90 539 604 11 31",
   phoneHref: "tel:+905396041131",

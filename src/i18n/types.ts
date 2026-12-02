@@ -38,6 +38,7 @@ export type Dictionary = {
     bookCoverAlt: string;
   };
   seo: {
+    homeTitle: string;
     home: string;
     founder: string;
     practiceAreas: string;

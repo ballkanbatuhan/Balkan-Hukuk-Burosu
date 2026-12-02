@@ -3,6 +3,7 @@
  * Sayfada görünen vizyon, misyon ve özgeçmiş metinleri burada değildir.
  */
 export const seoCopy = {
+  homeTitle: "Balkan Hukuk Bürosu | Av. Zeynep Balkan, İstanbul Türkiye",
   home: "Balkan Hukuk Bürosu, İstanbul Beyoğlu’nda bireysel ve kurumsal müvekkillere hukuki danışmanlık sunar.",
   founder:
     "Av. Zeynep Balkan, Yeditepe Üniversitesi Hukuk Fakültesi mezunudur. 2022’de İstanbul’da Balkan Hukuk Bürosu’nu kurmuştur.",

@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   experimental: {
     // Tailwind çıktısı küçük olduğu için HTML'e gömülür; ilk boyama ayrı bir CSS isteğini beklemez.
     inlineCss: true,
+    // İki kök düzen olduğu için eşleşmeyen adreslerin 404 sayfası `app/global-not-found.tsx`.
+    globalNotFound: true,
   },
   turbopack: {
     resolveAlias: {

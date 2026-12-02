@@ -7,11 +7,10 @@ import { seoCopy } from "@/content/seo";
 import { Publication } from "@/components/home/publication";
 import { Testimonials } from "@/components/home/testimonials";
 import { JsonLd } from "@/components/json-ld";
-import { site } from "@/lib/content";
 import { createMetadata, getLegalServiceJsonLd } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: site.name,
+  title: seoCopy.homeTitle,
   description: seoCopy.home,
   path: "/",
   absoluteTitle: true,
